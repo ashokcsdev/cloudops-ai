@@ -1,0 +1,31 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local environment variables; retain safe examples
+.env
+.env.*
+!.env.example
+
+# Local credentials
+.aws/
+.kube/
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Test and build output
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
