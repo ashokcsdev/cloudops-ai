@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!src/
+!src/cloudops_ai/
+!src/cloudops_ai/*.py
