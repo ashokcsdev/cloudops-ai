@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: incident-oom
+  namespace: cloudops-ai
+  labels:
+    app: incident-oom
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: demo
+      image: cloudops-ai:0.1.0
+      imagePullPolicy: Never
+      command: ["python", "-c", "data = bytearray(96 * 1024 * 1024)"]
+      resources:
+        requests:
+          memory: "16Mi"
+        limits:
+          memory: "32Mi"
