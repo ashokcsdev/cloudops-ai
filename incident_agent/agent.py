@@ -6,6 +6,7 @@ from src.cloudops_ai.kubernetes_tools import (
     get_pod_logs,
     get_pod_status,
 )
+from src.cloudops_ai.prometheus_tools import query_pod_metric
 
 root_agent = Agent(
     name="incident_agent",
@@ -17,8 +18,16 @@ root_agent = Agent(
     instruction=(
         "Investigate only the synthetic Kubernetes evidence available through your tools. "
         "Use read-only checks only. Never change, delete, or restart resources. "
+        "For namespace-wide pod phases or restart counts, use query_pod_metric. "
+        "Use kube_pod_status_phase for pod phases and "
+        "kube_pod_container_status_restarts_total for restart counts. "
         "Return four sections: Summary, Evidence, Likely cause, and Next checks. "
         "Cite the evidence you observed and state what remains uncertain."
     ),
-    tools=[get_pod_status, get_pod_events, get_pod_logs],
+    tools=[
+        get_pod_status,
+        get_pod_events,
+        get_pod_logs,
+        query_pod_metric,
+    ],
 )
