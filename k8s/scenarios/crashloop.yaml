@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: incident-crashloop
+  namespace: cloudops-ai
+  labels:
+    app: incident-crashloop
+spec:
+  restartPolicy: Always
+  automountServiceAccountToken: false
+  containers:
+    - name: demo
+      image: busybox:1.37
+      command: ["sh", "-c", "echo 'ERROR: synthetic startup failure'; exit 1"]

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: incident-imagepull
+  namespace: cloudops-ai
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: demo
+      image: busybox:cloudops-ai-missing-tag
+      imagePullPolicy: Always
