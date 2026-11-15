@@ -6,6 +6,7 @@ from src.cloudops_ai.kubernetes_tools import (
     get_pod_logs,
     get_pod_status,
 )
+from src.cloudops_ai.loki_tools import query_loki_smoke_logs
 from src.cloudops_ai.prometheus_tools import query_pod_metric
 
 root_agent = Agent(
@@ -29,5 +30,6 @@ root_agent = Agent(
         get_pod_events,
         get_pod_logs,
         query_pod_metric,
+        query_loki_smoke_logs,
     ],
 )
