@@ -1,0 +1,68 @@
+import json
+from types import SimpleNamespace
+
+from cloudops_ai import kubernetes_tools as tools
+
+
+def test_invalid_pod_name_is_rejected_without_running_kubectl(monkeypatch):
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError("kubectl should not run for an invalid pod name")
+
+    monkeypatch.setattr(tools.subprocess, "run", unexpected_call)
+
+    assert tools.get_pod_status("bad;name") == {"error": "Invalid pod name."}
+    assert tools.get_pod_events("bad;name") == {"error": "Invalid pod name."}
+    assert tools.get_pod_logs("bad;name") == {"error": "Invalid pod name."}
+
+
+def test_status_parses_pod_and_uses_fixed_read_only_command(monkeypatch):
+    pod_json = {
+        "spec": {
+            "nodeName": "cloudops-ai",
+            "containers": [{
+                "name": "api",
+                "resources": {"limits": {"memory": "128Mi"}},
+            }],
+        },
+        "status": {"phase": "Running", "conditions": []},
+    }
+    calls = []
+
+    def fake_run(command, **kwargs):
+        calls.append(command)
+        return SimpleNamespace(returncode=0, stdout=json.dumps(pod_json), stderr="")
+
+    monkeypatch.setattr(tools.subprocess, "run", fake_run)
+
+    result = tools.get_pod_status("incident-oom")
+
+    assert result["phase"] == "Running"
+    assert result["containers"][0]["limits"]["memory"] == "128Mi"
+    assert calls == [[
+        "kubectl", "--context", "cloudops-ai",
+        "-n", "cloudops-ai", "get", "pod", "incident-oom", "-o", "json",
+    ]]
+
+
+def test_events_and_logs_return_kubectl_evidence(monkeypatch):
+    responses = [
+        json.dumps({"items": [{
+            "type": "Warning",
+            "reason": "BackOff",
+            "message": "Container restarted",
+            "count": 2,
+            "eventTime": "2026-11-15T10:00:00Z",
+        }]}),
+        "synthetic application error\n",
+    ]
+
+    def fake_run(command, **kwargs):
+        return SimpleNamespace(returncode=0, stdout=responses.pop(0), stderr="")
+
+    monkeypatch.setattr(tools.subprocess, "run", fake_run)
+
+    events = tools.get_pod_events("incident-crashloop")
+    logs = tools.get_pod_logs("incident-crashloop")
+
+    assert events["events"][0]["reason"] == "BackOff"
+    assert logs["logs"] == "synthetic application error\n"
