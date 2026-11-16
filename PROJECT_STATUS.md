@@ -4,8 +4,9 @@ Updated November 16, 2026
 
 ## Current phase
 
-Phase 2 — Implementation. All 12 steps are verified and complete.
-Phase 3 — Security and automation begins with Kubernetes RBAC.
+Phase 3 — Security and automation. Step 1, Kubernetes RBAC, is
+complete. Step 2, enforcing read-only permissions for the live
+agent, is next.
 
 ## Phase 1 — Environment preparation
 
@@ -64,13 +65,12 @@ and Boto3 then confirmed the restricted role before the live retry passed.
 
 ## Phase 3 — Security and automation
 
-1. Kubernetes RBAC.
-2. Enforce read-only permissions.
-3. Add tests that deny Kubernetes Secret access.
-4. Pytest coverage.
-5. Ruff linting.
-6. Trivy security scanning.
-7. GitHub Actions CI pipeline.
+1. Kubernetes RBAC — complete. Applied `k8s/agent-rbac.yaml` and verified
+   the dedicated ServiceAccount's allowed and denied operations through
+   impersonation.
+
+2. Enforce read-only permissions — next. Configure the agent to authenticate
+   as the dedicated ServiceAccount and verify the live tool calls.
 
 ## Phase 4 — Final validation and portfolio delivery
 
