@@ -1,6 +1,7 @@
 from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
 
+from src.cloudops_ai.cloudwatch_tools import query_cloudwatch_smoke_logs
 from src.cloudops_ai.kubernetes_tools import (
     get_pod_events,
     get_pod_logs,
@@ -17,7 +18,10 @@ root_agent = Agent(
     ),
     description="Investigates synthetic Kubernetes incidents using read-only evidence.",
     instruction=(
-        "Investigate only the synthetic Kubernetes evidence available through your tools. "
+        "For requests about the CloudWatch synthetic smoke test, use "
+        "query_cloudwatch_smoke_logs. Report an empty result or retrieval error "
+        "as observed and state what remains uncertain. "
+        "Use only synthetic evidence from the approved sources available through your tools. "
         "Use read-only checks only. Never change, delete, or restart resources. "
         "For namespace-wide pod phases or restart counts, use query_pod_metric. "
         "Use kube_pod_status_phase for pod phases and "
@@ -31,5 +35,6 @@ root_agent = Agent(
         get_pod_logs,
         query_pod_metric,
         query_loki_smoke_logs,
+        query_cloudwatch_smoke_logs,
     ],
 )

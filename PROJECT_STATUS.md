@@ -4,9 +4,8 @@ Updated November 16, 2026
 
 ## Current phase
 
-Phase 2 — Implementation. **11 of 12 steps are complete.** Step 12, AWS
-CloudWatch integration, is pending. Phase 3 begins with Kubernetes RBAC
-after Step 12 is verified.
+Phase 2 — Implementation. All 12 steps are verified and complete.
+Phase 3 — Security and automation begins with Kubernetes RBAC.
 
 ## Phase 1 — Environment preparation
 
@@ -48,17 +47,20 @@ result require confirmation if needed.
     record failed attempts, prompt changes, and caveats. Cleanup was
     verified, with only the sample application pod remaining in the
     project namespace.
-12. AWS CloudWatch integration — pending. A restricted AWS role
-    previously retrieved a synthetic event from `/cloudops-ai/demo` in
-    `ap-southeast-2`. The application tool, mocked tests, agent
-    registration, and live agent verification are pending.
+12. AWS CloudWatch integration — complete. The read-only ADK tool uses
+    the `cloudops-ai` profile and `CloudOpsAILogReader` role to retrieve
+    synthetic smoke-test events from `/cloudops-ai/demo` in
+    `ap-southeast-2`. CLI and live agent retrieval returned the same
+    synthetic marker. Four mocked tests cover the fixed request,
+    event parsing, empty results, and AWS errors.
 
-## Next step — AWS CloudWatch integration
+## CloudWatch authentication
 
-Reverify the existing AWS profile, role, region, log group, and cost
-constraints. Implement the read-only CloudWatch Logs tool, add mocked
-tests, and register it with the agent. Verify that it retrieves synthetic
-events from the intended log group before closing Phase 2.
+For profiles backed by `aws login`, install `boto3[crt]==1.44.0` in
+the project `.venv`. The initial live agent run failed with a generic
+credential or connection error. A direct Boto3 STS check isolated
+`MissingDependencyException`. Installing the CRT extra resolved it,
+and Boto3 then confirmed the restricted role before the live retry passed.
 
 ## Phase 3 — Security and automation
 
