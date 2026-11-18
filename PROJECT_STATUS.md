@@ -83,6 +83,13 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    The full suite reported 21 passing tests with one existing Starlette
    deprecation warning. Ruff passed.
 
+4. Pytest coverage — complete. The suite reported 38 passing tests and
+   100% measured coverage across 136 statements and 30 branches in
+   `src/cloudops_ai` and `incident_agent`. Added mocked failure cases
+   for Kubernetes commands, malformed JSON, observability connection
+   failures, and backend errors. Ruff passed. One existing Starlette
+   TestClient deprecation warning remains.
+
 ## Phase 4 — Final validation and portfolio delivery
 
 1. End-to-end testing.

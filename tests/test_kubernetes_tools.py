@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from cloudops_ai import kubernetes_tools as tools
 
 
@@ -92,3 +94,49 @@ def test_missing_agent_kubeconfig_blocks_kubectl(monkeypatch):
     assert tools.get_pod_status("incident-crashloop") == {
         "error": "kubectl error: Set CLOUDOPS_AI_KUBECONFIG to the agent kubeconfig file."
     }
+
+@pytest.mark.parametrize(
+    "tool",
+    [tools.get_pod_status, tools.get_pod_events, tools.get_pod_logs],
+    ids=["status", "events", "logs"],
+)
+def test_kubectl_failure_returns_error(monkeypatch, tmp_path, tool):
+    kubeconfig = tmp_path / "agent-kubeconfig"
+    kubeconfig.touch()
+    monkeypatch.setenv("CLOUDOPS_AI_KUBECONFIG", str(kubeconfig))
+
+    def fake_run(command, **kwargs):
+        return SimpleNamespace(
+            returncode=1,
+            stdout="",
+            stderr="  synthetic Kubernetes request denied\n",
+        )
+
+    monkeypatch.setattr(tools.subprocess, "run", fake_run)
+
+    assert tool("incident-crashloop") == {
+        "error": "kubectl error: synthetic Kubernetes request denied"
+    }
+
+
+@pytest.mark.parametrize(
+    ("tool", "expected_error"),
+    [
+        (tools.get_pod_status, "Could not parse kubectl pod output."),
+        (tools.get_pod_events, "Could not parse kubectl event output."),
+    ],
+    ids=["status", "events"],
+)
+def test_malformed_kubectl_json_returns_error(
+    monkeypatch, tmp_path, tool, expected_error
+):
+    kubeconfig = tmp_path / "agent-kubeconfig"
+    kubeconfig.touch()
+    monkeypatch.setenv("CLOUDOPS_AI_KUBECONFIG", str(kubeconfig))
+
+    def fake_run(command, **kwargs):
+        return SimpleNamespace(returncode=0, stdout="invalid JSON", stderr="")
+
+    monkeypatch.setattr(tools.subprocess, "run", fake_run)
+
+    assert tool("incident-crashloop") == {"error": expected_error}
