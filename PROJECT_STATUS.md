@@ -90,6 +90,10 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    failures, and backend errors. Ruff passed. One existing Starlette
    TestClient deprecation warning remains.
 
+5. Ruff linting — complete. `python -m ruff check .` passed across the
+   project. Made the `agent` package re-export explicit to resolve F401.
+   All 38 tests passed after the change.
+
 ## Phase 4 — Final validation and portfolio delivery
 
 1. End-to-end testing.
