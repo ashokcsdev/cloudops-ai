@@ -1,19 +1,24 @@
 """Read-only Kubernetes evidence tools for CloudOps AI."""
 
 import json
+import os
 import re
 import subprocess
 from typing import Any
 
-_CONTEXT = "cloudops-ai"
+_CONTEXT = "cloudops-ai-agent"
 _NAMESPACE = "cloudops-ai"
 _NAME_PATTERN = re.compile(r"^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$")
 
 
 def _run_kubectl(*args: str) -> str:
-    """Run a fixed kubectl read command and return its output."""
+    """Run a fixed kubectl read command using the agent's kubeconfig."""
+    kubeconfig = os.environ.get("CLOUDOPS_AI_KUBECONFIG")
+    if not kubeconfig or not os.path.isfile(kubeconfig):
+        return "kubectl error: Set CLOUDOPS_AI_KUBECONFIG to the agent kubeconfig file."
+
     result = subprocess.run(
-        ["kubectl", "--context", _CONTEXT, *args],
+         ["kubectl", "--kubeconfig", kubeconfig, "--context", _CONTEXT, *args],
         capture_output=True,
         text=True,
         timeout=15,

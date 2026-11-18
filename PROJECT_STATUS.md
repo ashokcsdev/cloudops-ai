@@ -69,8 +69,13 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    the dedicated ServiceAccount's allowed and denied operations through
    impersonation.
 
-2. Enforce read-only permissions — next. Configure the agent to authenticate
-   as the dedicated ServiceAccount and verify the live tool calls.
+2. 2. Enforce read-only permissions — complete. Kubernetes tools require
+   `CLOUDOPS_AI_KUBECONFIG` and use the `cloudops-ai-agent` context.
+   The dedicated ServiceAccount successfully read pod status, events,
+   and logs. Authorization checks denied Secret reads, pod deletion,
+   container execution, and pod reads in the default namespace.
+   The dedicated kubeconfig is stored outside Git with owner-only
+   permissions and a token requested for one hour.
 
 ## Phase 4 — Final validation and portfolio delivery
 

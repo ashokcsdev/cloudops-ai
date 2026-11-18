@@ -15,14 +15,20 @@ def test_invalid_pod_name_is_rejected_without_running_kubectl(monkeypatch):
     assert tools.get_pod_logs("bad;name") == {"error": "Invalid pod name."}
 
 
-def test_status_parses_pod_and_uses_fixed_read_only_command(monkeypatch):
+def test_status_parses_pod_and_uses_fixed_read_only_command(monkeypatch, tmp_path):
+    kubeconfig = tmp_path / "agent-kubeconfig"
+    kubeconfig.touch()
+    monkeypatch.setenv("CLOUDOPS_AI_KUBECONFIG", str(kubeconfig))
+
     pod_json = {
         "spec": {
             "nodeName": "cloudops-ai",
-            "containers": [{
-                "name": "api",
-                "resources": {"limits": {"memory": "128Mi"}},
-            }],
+            "containers": [
+                {
+                    "name": "api",
+                    "resources": {"limits": {"memory": "128Mi"}},
+                }
+            ],
         },
         "status": {"phase": "Running", "conditions": []},
     }
@@ -39,20 +45,27 @@ def test_status_parses_pod_and_uses_fixed_read_only_command(monkeypatch):
     assert result["phase"] == "Running"
     assert result["containers"][0]["limits"]["memory"] == "128Mi"
     assert calls == [[
-        "kubectl", "--context", "cloudops-ai",
+        "kubectl", "--kubeconfig", str(kubeconfig),
+        "--context", "cloudops-ai-agent",
         "-n", "cloudops-ai", "get", "pod", "incident-oom", "-o", "json",
     ]]
 
 
-def test_events_and_logs_return_kubectl_evidence(monkeypatch):
+def test_events_and_logs_return_kubectl_evidence(monkeypatch, tmp_path):
+    kubeconfig = tmp_path / "agent-kubeconfig"
+    kubeconfig.touch()
+    monkeypatch.setenv("CLOUDOPS_AI_KUBECONFIG", str(kubeconfig))
+
     responses = [
-        json.dumps({"items": [{
-            "type": "Warning",
-            "reason": "BackOff",
-            "message": "Container restarted",
-            "count": 2,
-            "eventTime": "2026-11-15T10:00:00Z",
-        }]}),
+        json.dumps({
+            "items": [{
+                "type": "Warning",
+                "reason": "BackOff",
+                "message": "Container restarted",
+                "count": 2,
+                "eventTime": "2026-11-15T10:00:00Z",
+            }],
+        }),
         "synthetic application error\n",
     ]
 
@@ -66,3 +79,16 @@ def test_events_and_logs_return_kubectl_evidence(monkeypatch):
 
     assert events["events"][0]["reason"] == "BackOff"
     assert logs["logs"] == "synthetic application error\n"
+
+
+def test_missing_agent_kubeconfig_blocks_kubectl(monkeypatch):
+    monkeypatch.delenv("CLOUDOPS_AI_KUBECONFIG", raising=False)
+
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError("kubectl ran without the agent kubeconfig")
+
+    monkeypatch.setattr(tools.subprocess, "run", unexpected_call)
+
+    assert tools.get_pod_status("incident-crashloop") == {
+        "error": "kubectl error: Set CLOUDOPS_AI_KUBECONFIG to the agent kubeconfig file."
+    }

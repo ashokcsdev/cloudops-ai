@@ -167,9 +167,15 @@ class ScriptedIncidentModel(BaseLlm):
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case.pod for case in CASES])
-def test_incident_report_with_mocked_evidence(monkeypatch, case):
+def test_incident_report_with_mocked_evidence(monkeypatch, case, tmp_path):
+    kubeconfig = tmp_path / "agent-kubeconfig"
+    kubeconfig.touch()
+    monkeypatch.setenv("CLOUDOPS_AI_KUBECONFIG", str(kubeconfig))
+
     expected_command = [
-        "kubectl", "--context", "cloudops-ai", "-n", "cloudops-ai",
+        "kubectl", "--kubeconfig", str(kubeconfig),
+        "--context", "cloudops-ai-agent",
+        "-n", "cloudops-ai",
         *case.kubectl_args,
     ]
     commands = []
