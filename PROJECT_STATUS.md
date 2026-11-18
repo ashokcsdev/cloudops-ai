@@ -1,12 +1,11 @@
 # CloudOps AI — Project Status
 
-Updated November 16, 2026
+Updated November 18, 2026
 
 ## Current phase
 
-Phase 3 — Security and automation. Step 1, Kubernetes RBAC, is
-complete. Step 2, enforcing read-only permissions for the live
-agent, is next.
+Phase 3 — Security and automation. Steps 1, 2, and 3 are complete.
+Step 4 — Pytest coverage — is next.
 
 ## Phase 1 — Environment preparation
 
@@ -69,13 +68,20 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    the dedicated ServiceAccount's allowed and denied operations through
    impersonation.
 
-2. 2. Enforce read-only permissions — complete. Kubernetes tools require
+2. Enforce read-only permissions — complete. Kubernetes tools require
    `CLOUDOPS_AI_KUBECONFIG` and use the `cloudops-ai-agent` context.
    The dedicated ServiceAccount successfully read pod status, events,
    and logs. Authorization checks denied Secret reads, pod deletion,
    container execution, and pod reads in the default namespace.
    The dedicated kubeconfig is stored outside Git with owner-only
    permissions and a token requested for one hour.
+
+3. Tests that deny Kubernetes Secret access — complete. Automated RBAC
+   tests enforce the exact read-only permission allowlist and dedicated
+   ServiceAccount binding. Live authorization checks authenticated as
+   `incident-agent` and denied both reading and listing Secrets.
+   The full suite reported 21 passing tests with one existing Starlette
+   deprecation warning. Ruff passed.
 
 ## Phase 4 — Final validation and portfolio delivery
 
