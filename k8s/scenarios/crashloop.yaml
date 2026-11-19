@@ -6,9 +6,22 @@ metadata:
   labels:
     app: incident-crashloop
 spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
   restartPolicy: Always
   automountServiceAccountToken: false
   containers:
     - name: demo
+      securityContext:
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
       image: busybox:1.37
       command: ["sh", "-c", "echo 'ERROR: synthetic startup failure'; exit 1"]

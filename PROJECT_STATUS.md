@@ -94,6 +94,13 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    project. Made the `agent` package re-export explicit to resolve F401.
    All 38 tests passed after the change.
 
+6. Trivy security scanning — complete with open image findings.
+   Patched zlib, hardened the application and six incident manifests,
+   and verified runtime behavior. The patched image retained 47 HIGH
+   package findings across 11 CVEs with no fixed versions listed.
+   Zero CRITICAL image findings and zero HIGH/CRITICAL configuration
+   findings were reported. See [scan results](SECURITY_SCAN.md).
+
 ## Phase 4 — Final validation and portfolio delivery
 
 1. End-to-end testing.

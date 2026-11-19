@@ -4,9 +4,22 @@ metadata:
   name: incident-imagepull
   namespace: cloudops-ai
 spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
   restartPolicy: Never
   automountServiceAccountToken: false
   containers:
     - name: demo
+      securityContext:
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
       image: busybox:cloudops-ai-missing-tag
       imagePullPolicy: Always

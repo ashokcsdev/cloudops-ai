@@ -6,11 +6,24 @@ metadata:
   labels:
     app: incident-oom
 spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
   restartPolicy: Never
   automountServiceAccountToken: false
   containers:
     - name: demo
-      image: cloudops-ai:0.1.0
+      securityContext:
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+      image: cloudops-ai:0.1.1
       imagePullPolicy: Never
       command: ["python", "-c", "data = bytearray(96 * 1024 * 1024)"]
       resources:
