@@ -4,8 +4,9 @@ Updated November 18, 2026
 
 ## Current phase
 
-Phase 3 — Security and automation. Steps 1, 2, and 3 are complete.
-Step 4 — Pytest coverage — is next.
+Phase 4 — Final validation and portfolio delivery
+
+Current task: Step 1 — End-to-end testing pending
 
 ## Phase 1 — Environment preparation
 
@@ -100,6 +101,13 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    package findings across 11 CVEs with no fixed versions listed.
    Zero CRITICAL image findings and zero HIGH/CRITICAL configuration
    findings were reported. See [scan results](SECURITY_SCAN.md).
+
+7. GitHub Actions CI pipeline — complete. Hosted run 44583373088
+   succeeded for commit 1f017ba. The workflow installs dependencies,
+   checks Ruff, runs offline tests with coverage, builds the image,
+   scans configuration, reports HIGH/CRITICAL image vulnerabilities,
+   and fails on findings with available fixes.
+   Open image findings remain documented in SECURITY_SCAN.md.
 
 ## Phase 4 — Final validation and portfolio delivery
 
