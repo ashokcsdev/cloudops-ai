@@ -6,7 +6,7 @@ Updated November 20, 2026
 
 Phase 4 — Final validation and portfolio delivery
 
-Current task: Step 2 – Incident evaluation in progress.
+Current task: Step 3 — Grafana dashboards and alert verification.
 
 
 ## Phase 1 — Environment preparation
@@ -117,8 +117,12 @@ and Boto3 then confirmed the restricted role before the live retry passed.
 See [END_TO_END_VALIDATION.md](END_TO_END_VALIDATION.md)
 for the complete integration test results.
 
-2. Incident evaluation in progress.
-3. Grafana dashboards and alert verification.
+2. Incident evaluation in completed.
+
+See [INCIDENT_EVALUATION.md](INCIDENT_EVALUATION.md)
+for the six manual Gemini evaluation results.
+
+3. Grafana dashboards and alert verification progress.
 4. Security review.
 5. Cost and cleanup documentation.
 6. Architecture documentation.
