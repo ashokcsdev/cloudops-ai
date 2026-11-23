@@ -1,0 +1,31 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: cloudops-ai
+        rules:
+          - alert: CloudOpsAIRunningPodNotReady
+            expr: |
+              (
+                max by (namespace, pod) (
+                  kube_pod_status_ready{
+                    namespace="cloudops-ai",
+                    condition="true"
+                  }
+                ) == 0
+              )
+              and on (namespace, pod)
+              (
+                max by (namespace, pod) (
+                  kube_pod_status_phase{
+                    namespace="cloudops-ai",
+                    phase="Running"
+                  }
+                ) == 1
+              )
+            for: 1m
+            labels:
+              severity: warning
+              project: cloudops-ai
+            annotations:
+              summary: CloudOps AI running pod is not ready
+              description: Inspect pod readiness conditions, events, and probe configuration.
