@@ -6,7 +6,7 @@ Updated November 24, 2026
 
 Phase 4 — Final validation and portfolio delivery
 
-Current task: Step 3 — verification complete; repository review and commit pending.
+Current task: Step 4 — review complete; documentation commit and CI pending.
 
 
 ## Phase 1 — Environment preparation
@@ -125,10 +125,17 @@ for the six manual Gemini evaluation results.
 3. Grafana dashboards and alert verification - complete.
    Verified four dashboard panels, readiness alert firing and recovery,
    Alertmanager receipt, and dashboard JSON export and re-import.
+
    See [monitoring results](monitoring/README.md).
    External notification delivery was not configured or verified.
 
-4. Security review — pending.
+4. Security review — complete with open findings.
+   Refreshed image scans reported 53 HIGH findings across 13 CVEs,
+   zero CRITICAL findings, and no listed fixes. Configuration,
+   secret scanning, runtime hardening, RBAC, and offline checks
+   were reviewed. See [security review](SECURITY_SCAN.md) for scope
+   and limitations.
+
 5. Cost and cleanup documentation.
 6. Architecture documentation.
 7. GitHub repository review.

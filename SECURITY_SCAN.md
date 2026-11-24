@@ -83,3 +83,64 @@ trivy config --severity HIGH,CRITICAL \
 The recorded scans cover HIGH/CRITICAL image vulnerabilities and
 configuration findings. Lower severities and secret scanning were
 outside these scan commands.
+
+## Security review — November 24, 2026
+
+Reviewed commit 8856dee using Trivy 0.76.2. The refreshed vulnerability
+database was updated November 23, 2026 at 19:02 UTC.
+
+### Refreshed scans
+
+- Existing image cloudops-ai:0.1.1: 53 HIGH package findings across
+  13 distinct CVEs, zero CRITICAL findings, and no fixed versions listed.
+- Fresh image cloudops-ai:security-review, built with --pull:
+  the same severity totals, CVE count, and listed-fix count.
+- The existing-image report added CVE-2026-107494 and CVE-2026-124709
+  affecting OpenSSL packages compared with the historical scan.
+- HIGH/CRITICAL configuration scan: exit code 0, with no findings
+  reported across 10 detected configuration files. It used the cached
+  policy bundle. Classification of the Grafana JSON as Kubernetes
+  does not establish dashboard-specific security coverage.
+- Filesystem secret scan: zero findings reported. Excluded .venv,
+  .git, and incident_agent/.adk. Git history was not scanned.
+  Results remain subject to the scanner's default rules and exclusions.
+- No tracked filenames matched the credential filename checklist.
+- Docker build context uses an allowlist for the Dockerfile and
+  application Python files.
+
+### Permissions and runtime review
+
+The running application pod uses UID/GID 10001, non-root execution,
+RuntimeDefault seccomp, a read-only root filesystem, no privilege
+escalation, and all Linux capabilities dropped. Automatic ServiceAccount
+token mounting is disabled, and the pod has no volumes.
+
+Eight authorization checks using ServiceAccount impersonation passed:
+pod and log reads and event listing were allowed in cloudops-ai;
+Secret reads/listing, pod deletion, container execution, and pod reads
+in default were denied. These checks did not authenticate using the
+agent's own kubeconfig during this review.
+
+The Kubernetes tools use a required explicit kubeconfig, fixed context,
+fixed namespace, validated pod names, and fixed read-only commands
+without a shell. The operator must supply restricted credentials;
+the code does not independently verify the kubeconfig's identity.
+
+Prometheus uses an allowlisted metric set and fixed namespace.
+Loki and CloudWatch use fixed synthetic-log queries. AWS IAM must
+restrict the selected CloudWatch profile; selecting its name alone
+does not enforce the restricted role.
+
+Agent instructions treat tool output as evidence and limit investigation
+to read-only checks. These instructions supplement tool and IAM/RBAC
+restrictions.
+
+### Validation and remaining limits
+
+Ruff passed. All 38 offline tests passed with one existing Starlette
+TestClient deprecation warning.
+
+The 53 HIGH image findings remain open. No listed fixes does not
+establish that the image is safe or that findings are unreachable.
+Lower-severity vulnerabilities and full Git-history secret scanning
+were outside this review. The fresh review image was not deployed.
