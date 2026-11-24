@@ -6,7 +6,7 @@ Updated November 24, 2026
 
 Phase 4 — Final validation and portfolio delivery
 
-Current task: Step 4 — review complete; documentation commit and CI pending.
+Current task: Step 5 — documentation complete; commit and CI pending.
 
 
 ## Phase 1 — Environment preparation
@@ -136,7 +136,12 @@ for the six manual Gemini evaluation results.
    were reviewed. See [security review](SECURITY_SCAN.md) for scope
    and limitations.
 
-5. Cost and cleanup documentation.
+5. Cost and cleanup documentation — complete.
+   Recorded observed AWS costs, CloudWatch retention, Gemini Free-tier
+   usage, daily shutdown and restart, and optional cleanup guidance.
+   Permanent cleanup was not performed.
+   See [cost and cleanup guide](COST_AND_CLEANUP.md).
+
 6. Architecture documentation.
 7. GitHub repository review.
 8. Screenshots and demo video.
