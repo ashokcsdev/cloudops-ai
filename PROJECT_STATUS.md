@@ -6,7 +6,7 @@ Updated November 24, 2026
 
 Phase 4 — Final validation and portfolio delivery
 
-Current task: Step 5 — documentation complete; commit and CI pending.
+Current task: Step 6 — documentation complete; commit and CI pending.
 
 
 ## Phase 1 — Environment preparation
@@ -18,17 +18,19 @@ integration, kubectl, Minikube, and Helm.
 
 The project also used Google ADK with Gemini, Prometheus, Grafana, Loki,
 Alloy, AWS CLI and Boto3, pytest, and Ruff. Trivy installation was
-verified. Project scanning is scheduled for Phase 3.
+verified. Scanning results are recorded under Phase 3 and the Phase 4 security review.
 
 Individual Phase 1 checklist items without a recorded verification
 result require confirmation if needed.
 
-## Phase 2 — Implementation
+##  Phase 2 — Implementation
 
 1. Application folder structure — complete.
 2. FastAPI sample application — complete. The `/health` endpoint returns
    `{"status":"ok"}`.
-3. Docker image — complete. Built and verified `cloudops-ai:0.1.0`.
+3. Docker image — complete. Initially verified cloudops-ai:0.1.0;
+   the hardened deployment uses cloudops-ai:0.1.1.
+
 4. Minikube deployment — complete. Verified the sample app in the
    `cloudops-ai` profile and namespace.
 5. Six synthetic Kubernetes incident scenarios — complete.
@@ -98,10 +100,11 @@ and Boto3 then confirmed the restricted role before the live retry passed.
 
 6. Trivy security scanning — complete with open image findings.
    Patched zlib, hardened the application and six incident manifests,
-   and verified runtime behavior. The patched image retained 47 HIGH
-   package findings across 11 CVEs with no fixed versions listed.
-   Zero CRITICAL image findings and zero HIGH/CRITICAL configuration
-   findings were reported. See [scan results](SECURITY_SCAN.md).
+   and verified runtime behavior. The November 19 scan of the patched
+   image reported 47 HIGH package findings across 11 CVEs, with no
+   fixed versions listed. Zero CRITICAL image findings and zero
+   HIGH/CRITICAL configuration findings were reported.
+   See [scan results](SECURITY_SCAN.md).
 
 7. GitHub Actions CI pipeline — complete. Hosted run 44583373088
    succeeded for commit 1f017ba. The workflow installs dependencies,
@@ -113,19 +116,16 @@ and Boto3 then confirmed the restricted role before the live retry passed.
 ## Phase 4 — Final validation and portfolio delivery
 
 1. End-to-end testing completed.
-
-See [END_TO_END_VALIDATION.md](END_TO_END_VALIDATION.md)
-for the complete integration test results.
+   See [END_TO_END_VALIDATION.md](END_TO_END_VALIDATION.md)
+   for the complete integration test results.
 
 2. Incident evaluation completed.
-
-See [INCIDENT_EVALUATION.md](INCIDENT_EVALUATION.md)
-for the six manual Gemini evaluation results.
+   See [INCIDENT_EVALUATION.md](INCIDENT_EVALUATION.md)
+   for the six manual Gemini evaluation results.
 
 3. Grafana dashboards and alert verification - complete.
    Verified four dashboard panels, readiness alert firing and recovery,
    Alertmanager receipt, and dashboard JSON export and re-import.
-
    See [monitoring results](monitoring/README.md).
    External notification delivery was not configured or verified.
 
@@ -142,7 +142,11 @@ for the six manual Gemini evaluation results.
    Permanent cleanup was not performed.
    See [cost and cleanup guide](COST_AND_CLEANUP.md).
 
-6. Architecture documentation.
+6. Architecture documentation — complete.
+   Documented implemented components, data flow, runtime placement,
+   tool restrictions, credential boundaries, observability, and limits.
+   See [architecture](ARCHITECTURE.md).
+
 7. GitHub repository review.
 8. Screenshots and demo video.
 9. Resume and LinkedIn updates.
