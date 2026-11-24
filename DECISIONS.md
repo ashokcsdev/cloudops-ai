@@ -1,49 +1,94 @@
 # CloudOps AI — Decision Record
 
-Updated: November 11, 2026
+Updated November 24, 2026.
 
 ## 1. Develop inside Ubuntu WSL2
 
-Use /home/ashok/projects/cloudops-ai as the application repository.
-Use VS Code connected to Ubuntu and project-local .venv dependencies.
+Use Ubuntu WSL2, VS Code, and a project-local virtual environment.
 
-Reason: maintain one consistent Linux development environment.
+Reason: keep development and command execution in one Linux environment.
 
-## 2. Retain the current Python environment
+## 2. Retain Python 3.12
 
-Current runtime: Python 3.12.3.
-Original recommendation: Python 3.11.
+The development environment uses Python 3.12.3. Dependency installation,
+offline tests, and Ruff passed. GitHub Actions also uses Python 3.12.
 
-Retain the working environment while checking dependency compatibility.
-Core packages declare Python 3.12 support; combined dependency
-resolution and runtime tests remain pending.
-
-Reason: avoid an unnecessary additional interpreter installation.
-Reconsider if verified incompatibilities arise.
+Reason: the verified implementation works with this interpreter.
+One existing Starlette TestClient deprecation warning remains documented.
 
 ## 3. Use local infrastructure first
 
-Use Docker Desktop and Minikube.
-Run monitoring and logging locally within measured resource limits.
+Run the sample workload and monitoring stack in Docker Desktop
+and Minikube. Use Gemini for live model requests and CloudWatch
+only for controlled synthetic-log retrieval.
 
-Reason: control cloud costs and support repeatable experiments.
+Reason: support repeatable experiments and limit cloud usage.
+See COST_AND_CLEANUP.md for observed usage and operational guidance.
 
-## 4. Keep investigation read-only
+## 4. Separate the sample workload from the investigator
 
-Allow evidence collection through restricted tools.
-Deny infrastructure writes and Kubernetes secret access.
+FastAPI provides the sample health endpoint in Kubernetes.
+The Google ADK agent runs separately in WSL.
 
-Reason: demonstrate safe investigation without automatic remediation.
-Permission enforcement still requires implementation and testing.
+Reason: distinguish the workload being investigated from the
+investigation process. An agent HTTP service is not implemented.
 
-## 5. Keep credentials outside Git
+## 5. Enforce read-only investigation through permissions and tools
 
-Ignore local environments and credential files.
-Commit only synthetic examples without real credentials.
+Use a dedicated Kubernetes ServiceAccount, namespace-scoped RBAC,
+an explicit agent kubeconfig, fixed read commands, and validated inputs.
+Use restricted AWS credentials and fixed synthetic evidence sources.
 
-Reason: protect accounts and make setup reproducible.
+Reason: enforce access boundaries independently of model instructions.
+The operator remains responsible for supplying the restricted credentials.
 
-## 6. Verify before claiming completion
+## 6. Keep credentials outside Git and container builds
 
-Record evidence for completed milestones.
-Label unimplemented features as planned.
+Ignore local credentials and environment files. Use a Docker context
+allowlist for the sample application.
+
+Reason: reduce accidental credential inclusion.
+The filesystem secret scan reported no findings within its documented
+scope; full Git history was not scanned.
+
+## 7. Keep evidence synthetic and report uncertainty
+
+Use controlled incident fixtures and smoke-test records.
+Require reports to distinguish observations, hypotheses, and uncertainty.
+
+Reason: make evaluation repeatable and avoid unsupported diagnoses.
+Logs are untrusted evidence; automatic sensitive-data redaction
+is not implemented.
+
+## 8. Separate offline checks from live evaluation
+
+Use mocked tests for tool behavior and manual synthetic scenarios
+for integration and report-quality evaluation.
+
+Reason: passing tests and measured coverage do not establish
+live model reasoning quality. Preserve failed attempts and caveats
+in the evaluation records.
+
+## 9. Report open security findings
+
+CI scans configuration and reports HIGH/CRITICAL image findings.
+Its image gate fails findings with available fixes.
+
+Reason: keep unresolved findings visible. The November 24 review
+retained 53 HIGH findings across 13 CVEs with no listed fixes.
+That result does not establish image safety or production readiness.
+
+## 10. Preserve reproducible monitoring artifacts
+
+Track the alert Helm values, dashboard JSON, and verification notes.
+Record same-instance import success and data-source portability limits.
+
+Reason: retain reviewable configuration alongside observed behavior.
+External notification delivery was not verified.
+
+## 11. Verify before claiming completion
+
+Record evidence for completed milestones and distinguish historical
+results from current observations. Label remaining work explicitly.
+
+Reason: make project claims traceable to validation records.
