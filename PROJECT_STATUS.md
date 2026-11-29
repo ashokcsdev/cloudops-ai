@@ -1,12 +1,12 @@
 # CloudOps AI — Project Status
 
-Updated November 24, 2026
+Updated November 29, 2026
 
 ## Current phase
 
 Phase 4 — Final validation and portfolio delivery
 
-Current task: Step 7 — repository review complete; commit and CI pending.
+Current phase: portfolio delivery and interview preparation. The narrated video is deferred.
 
 
 ## Phase 1 — Environment preparation
@@ -154,6 +154,11 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    branch. Full Git-history secret scanning remains outside the review.
    Public release and GitHub description refinement remain pending.
 
-8. Screenshots and demo video.
-9. Resume and LinkedIn updates.
-10. Interview preparation.
+   Commit `b8c5f82` passed [CI run 45441136473](https://github.com/ashokcsdev/cloudops-ai/actions/runs/45441136473).
+
+8. The [demo guide](docs/DEMO.md) links four screenshots covering the
+   baseline, incident, agent investigation and recovery. Video recording is deferred.
+9. The [public portfolio](https://ashokcsdev.github.io/) includes the public
+   résumé. A separate recruiter résumé is ready for direct sharing.
+10. The [interview guide](docs/INTERVIEW.md) covers the architecture,
+    readiness investigation, access controls, validation and trade-offs.
