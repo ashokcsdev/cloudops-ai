@@ -160,5 +160,6 @@ and Boto3 then confirmed the restricted role before the live retry passed.
    baseline, incident, agent investigation and recovery. Video recording is deferred.
 9. The [public portfolio](https://ashokcsdev.github.io/) includes the public
    résumé. A separate recruiter résumé is ready for direct sharing.
+   The CloudOps AI entry was verified in the [LinkedIn Projects section](https://www.linkedin.com/in/ashokcsdev/details/projects/).
 10. The [interview guide](docs/INTERVIEW.md) covers the architecture,
     readiness investigation, access controls, validation and trade-offs.
