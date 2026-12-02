@@ -6,8 +6,7 @@ Verified November 24, 2026.
 
 ### AWS
 
-- Billing screen showed $0.00 due and [credit balance omitted]
-  on the Free plan.
+- AWS billing and credit usage were reviewed.
 - Cost Explorer for November 1–24 showed an estimated $0.38,
   attributed to APS2-EBS:VolumeUsage.gp3.
 - Ownership of that EBS usage was not established; it is not
@@ -27,10 +26,7 @@ expanding the agent role's permissions.
 The selected Gemini Project showed Free tier. Its Spend page
 reported that billing was not set up for the project.
 
-The selected 28-day usage view showed:
-- Request count omitted.
-- Input token count omitted.
-- Output token count omitted.
+Gemini request and token usage were reviewed.
 
 These are project-level usage observations. A monetary spend total
 was not displayed. Billing and prepay settings were unchanged.
