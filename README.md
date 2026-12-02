@@ -7,6 +7,22 @@ A FastAPI sample workload runs in Minikube. A separate ADK agent runs
 in Ubuntu WSL and uses constrained read-only tools to collect evidence
 and produce structured investigation reports.
 
+## Demo evidence
+
+The recorded walkthrough shows a synthetic readiness incident investigated locally.
+The agent collects evidence; a human removes the test fixture to demonstrate recovery.
+
+| Baseline | Readiness incident |
+| --- | --- |
+| ![Baseline: application ready and zero firing readiness alerts](docs/screenshots/01-dashboard-baseline.png) | ![Incident: running pod is not ready and one readiness alert is firing](docs/screenshots/02-dashboard-incident.png) |
+
+| Agent investigation | Recovery |
+| --- | --- |
+| ![Read-only ADK investigation of the readiness failure](docs/screenshots/03-agent-investigation.png) | ![Recovery: application ready and zero firing readiness alerts](docs/screenshots/04-dashboard-recovery.png) |
+
+See the [demo guide and evidence caveats](docs/DEMO.md). Screenshots are recorded
+evidence from November 25, 2026; the narrated video is deferred.
+
 ## Implemented features
 
 - Kubernetes pod status, events, and container log inspection.
